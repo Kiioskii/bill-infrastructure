@@ -9,5 +9,13 @@ terraform {
 }
 
 provider "aws" {
-  region = "eu-central-1"
+  region = var.region
+  default_tags {
+    tags = {
+      Project     = var.project
+      Environment = "shared"
+      ManagedBy   = "terraform"
+      Owner       = var.owner
+    }
+  }
 }
